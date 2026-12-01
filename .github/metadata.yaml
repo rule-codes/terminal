@@ -1,0 +1,8 @@
+description: "Terminal-control types for Swift: streams, size, mode toggles, and ANSI/DEC escape sequences."
+topics:
+  - primitives
+  - terminal
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
