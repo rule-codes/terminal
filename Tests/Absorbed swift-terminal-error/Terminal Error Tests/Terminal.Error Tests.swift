@@ -88,10 +88,12 @@
                 #expect(isKernel)
                 #expect(stored.code == code)
                 #expect(stored.context == context)
+
             case .platform(let stored):
                 #expect(!isKernel)
                 #expect(stored.code == code)
                 #expect(stored.context == context)
+
             case .unsupported:
                 Issue.record("The typed diagnostic cause was lost")
             }

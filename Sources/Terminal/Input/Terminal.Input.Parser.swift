@@ -39,7 +39,7 @@
             switch code {
             case .esc:
                 let saved = input
-                do {
+                do throws(Self.Error) {
                     return try parseEscapeSequence(&input)
                 } catch {
                     if error == .incompleteSequence {
