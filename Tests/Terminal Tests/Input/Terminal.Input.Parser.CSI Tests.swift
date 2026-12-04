@@ -236,7 +236,7 @@
                         .map(Byte.init(bitPattern:))
                 )
                 let saved = buffer
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
                 }
                 #expect(buffer == saved)
@@ -244,7 +244,7 @@
 
             @Test
             func `Lone paste end marker is unrecognized: ESC [ 201 ~`() {
-                #expect(throws: ParseError.unrecognizedSequence) {
+                #expect(throws: Parser.Error.unrecognizedSequence) {
                     try parse([0x1B, 0x5B, 0x32, 0x30, 0x31, 0x7E])
                 }
             }
@@ -259,7 +259,7 @@
             func `Incomplete CSI restores position: ESC [`() {
                 var buffer = ArraySlice([UInt8]([0x1B, 0x5B]).map(Byte.init(bitPattern:)))
                 let saved = buffer
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
                 }
                 #expect(buffer == saved)
@@ -269,7 +269,7 @@
             func `Incomplete arrow restores position: ESC [ 1 ;`() {
                 var buffer = ArraySlice([UInt8]([0x1B, 0x5B, 0x31, 0x3B]).map(Byte.init(bitPattern:)))
                 let saved = buffer
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
                 }
                 #expect(buffer == saved)

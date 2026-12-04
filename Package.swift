@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Terminal", targets: ["Terminal"]),
-
-        .library(name: "Terminal Foundation Integration", targets: ["Terminal Foundation Integration"]),
-        .library(name: "Terminal Test Support", targets: ["Terminal Test Support"]),
+        .library(name: "Terminal", targets: ["Terminal"])
     ],
     traits: [
         .trait(name: "Input", description: "Absorbed swift-terminal-input APIs"),
@@ -28,24 +25,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/error", branch: "main"),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed swift-terminal-input Tests",
-            dependencies: [
-                .target(name: "Terminal"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
-            ],
-            path: "Tests/Absorbed swift-terminal-input"
-        ),
-        .testTarget(
-            name: "Absorbed swift-terminal-error Tests",
-            dependencies: [
-                .target(name: "Terminal"),
-                .product(name: "Error", package: "error"),
-            ],
-            path: "Tests/Absorbed swift-terminal-error"
-        ),
         .target(
             name: "Terminal",
             dependencies: [
@@ -56,26 +35,14 @@ let package = Package(
             ],
             path: "Sources/Terminal"
         ),
-
-        .target(
-            name: "Terminal Foundation Integration",
-            dependencies: [
-                .target(name: "Terminal")
-            ],
-            path: "Sources/Terminal Foundation Integration"
-        ),
-        .target(
-            name: "Terminal Test Support",
-            dependencies: [
-                .target(name: "Terminal")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Terminal Tests",
             dependencies: [
                 .target(name: "Terminal"),
-                .target(name: "Terminal Test Support"),
+                .product(name: "ASCII", package: "ascii"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Cursor", package: "cursor"),
+                .product(name: "Error", package: "error"),
             ],
             path: "Tests/Terminal Tests"
         ),

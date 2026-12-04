@@ -6,9 +6,8 @@
     typealias Mouse = Terminal.Input.Mouse
     typealias Event = Terminal.Input.Event
     typealias Parser = Terminal.Input.Parser
-    typealias ParseError = Terminal.Input.Parser.Error
 
-    func parse(_ bytes: [UInt8]) throws(ParseError) -> Event {
+    func parse(_ bytes: [UInt8]) throws(Parser.Error) -> Event {
         var buffer = bytes.map(Byte.init(bitPattern:))[...]
         return try Parser.parse(&buffer)
     }
@@ -45,7 +44,7 @@
 
             @Test
             func `Empty input throws emptyInput`() {
-                #expect(throws: ParseError.emptyInput) {
+                #expect(throws: Parser.Error.emptyInput) {
                     try parse([])
                 }
             }
@@ -112,7 +111,7 @@
 
             @Test
             func `Bare ESC throws incompleteSequence`() {
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try parse([0x1B])
                 }
             }
@@ -121,7 +120,7 @@
             func `Bare ESC restores buffer position`() {
                 var buffer = ArraySlice([UInt8]([0x1B]).map(Byte.init(bitPattern:)))
                 let saved = buffer
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
                 }
                 #expect(buffer == saved)
@@ -169,7 +168,7 @@
             @Test
             func `Incomplete UTF-8 throws incompleteSequence`() {
 
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try parse([0xC3])
                 }
             }
@@ -177,7 +176,7 @@
             @Test
             func `Invalid continuation byte throws invalidUTF8`() {
 
-                #expect(throws: ParseError.invalidUTF8) {
+                #expect(throws: Parser.Error.invalidUTF8) {
                     try parse([0xC3, 0x41])
                 }
             }
@@ -186,7 +185,7 @@
             func `Incomplete UTF-8 restores buffer position`() {
                 var buffer = ArraySlice([UInt8]([0xC3]).map(Byte.init(bitPattern:)))
                 let saved = buffer
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
                 }
                 #expect(buffer == saved)
@@ -255,7 +254,7 @@
                 var input = bytes[1...]
                 let saved = input
 
-                #expect(throws: ParseError.incompleteSequence) {
+                #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&input)
                 }
 
