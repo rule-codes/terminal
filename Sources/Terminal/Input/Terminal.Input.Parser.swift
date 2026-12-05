@@ -147,7 +147,7 @@
         ) throws(Self.Error) -> Terminal.Input.Event {
 
             var isSGRMouse = false
-            if let prefix = input.first, prefix == ASCII.Code.lessThan.byte {
+            if let prefix = input.first, prefix == ASCII.Code.lessThanSign.byte {
                 isSGRMouse = true
                 consumeUnchecked(&input)
             }
