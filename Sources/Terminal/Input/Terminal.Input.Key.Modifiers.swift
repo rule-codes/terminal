@@ -23,8 +23,14 @@
 
         public static let meta = Self(rawValue: 1 << 5)
 
+        // swift-linter:disable:next compound identifier
+        // REASON: the name of the modifier bit `caps_lock` in the kitty keyboard protocol, which this parser reads
+        // (https://sw.kovidgoyal.net/kitty/keyboard-protocol/#modifiers), and of the Caps Lock key.
         public static let capsLock = Self(rawValue: 1 << 6)
 
+        // swift-linter:disable:next compound identifier
+        // REASON: the name of the modifier bit `num_lock` in the kitty keyboard protocol, which this parser reads
+        // (https://sw.kovidgoyal.net/kitty/keyboard-protocol/#modifiers), and of the Num Lock key.
         public static let numLock = Self(rawValue: 1 << 7)
     }
 #endif
