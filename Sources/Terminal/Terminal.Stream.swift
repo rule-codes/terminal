@@ -9,3 +9,12 @@ extension Terminal {
         case stderr = 2
     }
 }
+
+extension Int32 {
+
+    /// The C file descriptor `stream` stands for.
+    @inlinable
+    public init(_ stream: Terminal.Stream) {
+        self = stream.rawValue
+    }
+}
