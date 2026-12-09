@@ -1,6 +1,6 @@
 # terminal
 
-Use this package when you need the vocabulary of a terminal without its I/O: decoding the bytes a terminal sends into key, mouse and paste events with `Terminal.Input.Parser`, the escape sequences that switch terminal input modes under `Terminal.Mode`, and the standard streams as `Terminal.Stream`. It performs no system calls; `Terminal.Stream.Read`, `Terminal.Stream.Write`, `Terminal.Stream.Interactive` and `Terminal.Mode.Raw` only name a stream for operations that other packages add. To run an input loop with raw mode entered and restored for you, use swift-console instead, which builds on this package.
+Use this package when you need the vocabulary of a terminal without its I/O: decoding the bytes a terminal sends into key, mouse and paste events with `Terminal.Input.Parser`, the escape sequences that switch terminal input modes under `Terminal.Mode`, and the standard streams as `Terminal.Stream`. It performs no system calls; `Terminal.Stream.Read`, `Terminal.Stream.Write`, `Terminal.Stream.Interactive` and `Terminal.Mode.Raw` only name a stream for operations that other packages add. To run an input loop with raw mode entered and restored for you, use console instead, which builds on this package.
 
 ## Laws
 
