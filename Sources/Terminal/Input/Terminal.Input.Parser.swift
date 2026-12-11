@@ -375,11 +375,6 @@
 
     extension Terminal.Input.Parser {
 
-        /// Collects bracketed-paste text after `ESC [ 200 ~` up to and
-        /// consuming the end marker `ESC [ 201 ~`.
-        ///
-        /// Throws `incompleteSequence` while the end marker has not arrived,
-        /// so the caller keeps the bytes and retries with more input.
         static func parsePaste(
             _ input: inout ArraySlice<Byte>
         ) throws(Self.Error) -> Terminal.Input.Event {
