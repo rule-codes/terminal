@@ -19,16 +19,18 @@
     extension Terminal.Error: Swift::CustomStringConvertible {
 
         public var description: Swift::String {
+            var result = "Terminal."
+            result.reserveCapacity(64)
+            result += operation.description
+            result += ": "
             switch underlying {
-            case .kernel(let error):
-                return "Terminal.\(operation): \(error)"
-
-            case .platform(let error):
-                return "Terminal.\(operation): \(error)"
+            case .kernel(let error), .platform(let error):
+                result += error.description
 
             case .unsupported:
-                return "Terminal.\(operation): not supported on this platform"
+                result += "not supported on this platform"
             }
+            return result
         }
     }
 #endif
