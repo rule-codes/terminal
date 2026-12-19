@@ -49,8 +49,8 @@
                 #expect(Key.Modifiers.super.rawValue == 8)
                 #expect(Key.Modifiers.hyper.rawValue == 16)
                 #expect(Key.Modifiers.meta.rawValue == 32)
-                #expect(Key.Modifiers.capsLock.rawValue == 64)
-                #expect(Key.Modifiers.numLock.rawValue == 128)
+                #expect(Key.Modifiers.caps.rawValue == 64)
+                #expect(Key.Modifiers.num.rawValue == 128)
             }
 
             @Test
