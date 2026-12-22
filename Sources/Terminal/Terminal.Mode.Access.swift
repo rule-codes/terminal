@@ -11,3 +11,6 @@ extension Terminal.Mode.Access {
         Terminal.Mode.Raw(stream: stream)
     }
 }
+
+extension Terminal.Mode.Access: Swift.Equatable {}
+extension Terminal.Mode.Access: Swift.Hashable {}

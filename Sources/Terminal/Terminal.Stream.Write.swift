@@ -18,3 +18,6 @@ extension Terminal.Stream {
         Write(stream: self)
     }
 }
+
+extension Terminal.Stream.Write: Swift.Equatable {}
+extension Terminal.Stream.Write: Swift.Hashable {}

@@ -65,3 +65,16 @@ extension `Terminal.Stream Tests`.`Terminal sizes preserve dimensions and compar
         #expect(size1 != size3)
     }
 }
+
+extension `Terminal.Stream Tests` {
+    @Suite struct `Terminal stream accessors keep their stream` {}
+}
+
+extension `Terminal.Stream Tests`.`Terminal stream accessors keep their stream` {
+    @Test
+    func `a stream's mode and interactive accessors keep the stream, and it converts to its descriptor`() {
+        #expect(Terminal.Stream.stderr.mode.raw.stream == .stderr)
+        #expect(Terminal.Stream.stdin.interactive.stream == .stdin)
+        #expect(Int32(Terminal.Stream.stdout) == 1)
+    }
+}

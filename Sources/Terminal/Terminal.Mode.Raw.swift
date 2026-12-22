@@ -9,3 +9,6 @@ extension Terminal.Mode {
         }
     }
 }
+
+extension Terminal.Mode.Raw: Swift.Equatable {}
+extension Terminal.Mode.Raw: Swift.Hashable {}

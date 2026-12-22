@@ -5,10 +5,7 @@
 
     extension Terminal.Input {
 
-        public struct Parser: Sendable {
-
-            public init() {}
-        }
+        public struct Parser: Sendable {}
     }
 
     extension Terminal.Input.Parser {
@@ -127,9 +124,7 @@
             _ input: inout ArraySlice<Byte>
         ) -> Byte {
             guard let byte = input.next() else {
-                preconditionFailure(
-                    "consumeUnchecked requires a non-empty buffer; the caller violated the !input.isEmpty precondition"
-                )
+                preconditionFailure()
             }
             return byte
         }

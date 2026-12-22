@@ -13,3 +13,6 @@ extension Terminal.Stream {
         }
     }
 }
+
+extension Terminal.Stream.Interactive: Swift.Equatable {}
+extension Terminal.Stream.Interactive: Swift.Hashable {}
