@@ -39,9 +39,6 @@ let package = Package(
             name: "Terminal Tests",
             dependencies: [
                 .target(name: "Terminal"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
                 .product(name: "Error", package: "error"),
             ],
             path: "Tests/Terminal Tests"
