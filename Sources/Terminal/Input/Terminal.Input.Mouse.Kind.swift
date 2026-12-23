@@ -20,4 +20,6 @@
             case scrollRight
         }
     }
+
+    extension Terminal.Input.Mouse.Kind: Swift::Hashable {}
 #endif

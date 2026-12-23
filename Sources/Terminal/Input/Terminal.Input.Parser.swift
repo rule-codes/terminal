@@ -5,7 +5,7 @@
 
     extension Terminal.Input {
 
-        public struct Parser: Sendable {}
+        public enum Parser {}
     }
 
     extension Terminal.Input.Parser {

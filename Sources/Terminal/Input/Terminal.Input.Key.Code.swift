@@ -29,4 +29,6 @@
             case kitty(UInt32)
         }
     }
+
+    extension Terminal.Input.Key.Code: Swift::Hashable {}
 #endif

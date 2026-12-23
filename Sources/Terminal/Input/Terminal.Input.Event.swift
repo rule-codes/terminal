@@ -12,4 +12,6 @@
             case paste(Swift::String)
         }
     }
+
+    extension Terminal.Input.Event: Swift::Hashable {}
 #endif

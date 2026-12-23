@@ -1,7 +1,7 @@
 #if Error
     extension Terminal {
 
-        public struct Error: Swift::Error, Sendable {
+        public struct Error: Swift::Error {
 
             public let operation: Operation
 
@@ -33,4 +33,7 @@
             return result
         }
     }
+
+    extension Terminal.Error: Swift::Equatable {}
+    extension Terminal.Error: Swift::Hashable {}
 #endif

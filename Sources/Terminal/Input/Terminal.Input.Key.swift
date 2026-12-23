@@ -24,4 +24,6 @@
             }
         }
     }
+
+    extension Terminal.Input.Key: Swift::Hashable {}
 #endif

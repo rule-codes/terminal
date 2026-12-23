@@ -24,4 +24,6 @@
             }
         }
     }
+
+    extension Terminal.Input.Mouse: Swift::Hashable {}
 #endif

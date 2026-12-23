@@ -12,4 +12,7 @@
             case unsupported
         }
     }
+
+    extension Terminal.Error.Underlying: Swift::Equatable {}
+    extension Terminal.Error.Underlying: Swift::Hashable {}
 #endif
