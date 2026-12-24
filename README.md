@@ -45,7 +45,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Terminal.Input.Mouse` (struct)
 - `Terminal.Input.Mouse.Button` (enum)
 - `Terminal.Input.Mouse.Kind` (enum)
-- `Terminal.Input.Parser` (struct)
+- `Terminal.Input.Parser` (enum)
 - `Terminal.Input.Parser.Error` (enum)
 - `Terminal.Mode` (enum)
 - `Terminal.Mode.Access` (struct)
