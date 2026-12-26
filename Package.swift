@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Terminal", targets: ["Terminal"])
+        .library(name: "Terminal", targets: ["Terminal"]),
+        .library(name: "Terminal Error", targets: ["Terminal Error"]),
     ],
     traits: [
         .trait(name: "Input", description: "Absorbed swift-terminal-input APIs"),
@@ -31,15 +32,24 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cursor", package: "cursor"),
-                .product(name: "Error", package: "error"),
             ],
             path: "Sources/Terminal"
+        ),
+        .target(
+            name: "Terminal Error",
+            dependencies: [
+                .target(name: "Terminal"),
+                .product(name: "Error", package: "error", condition: .when(traits: ["Error"])),
+            ],
+            path: "Sources/Terminal Error"
         ),
         .testTarget(
             name: "Terminal Tests",
             dependencies: [
                 .target(name: "Terminal"),
-                .product(name: "Error", package: "error"),
+                .target(name: "Terminal Error"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Error", package: "error", condition: .when(traits: ["Error"])),
             ],
             path: "Tests/Terminal Tests"
         ),

@@ -10,10 +10,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/terminal", branch: "main")`
 - `.product(name: "Terminal", package: "terminal")`
+- `.product(name: "Terminal Error", package: "terminal")`
 
 ## Products
 
 - `Terminal` (library)
+- `Terminal Error` (library)
 
 ## Traits
 
@@ -33,9 +35,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Terminal
 
 - `Terminal` (enum)
-- `Terminal.Error` (struct)
-- `Terminal.Error.Operation` (enum)
-- `Terminal.Error.Underlying` (enum)
 - `Terminal.Input` (enum)
 - `Terminal.Input.Event` (enum)
 - `Terminal.Input.Key` (struct)
@@ -62,3 +61,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Terminal.Stream.Interactive` (struct)
 - `Terminal.Stream.Read` (struct)
 - `Terminal.Stream.Write` (struct)
+
+### Terminal_Error
+
+- `Terminal.Error` (struct)
+- `Terminal.Error.Operation` (enum)
+- `Terminal.Error.Underlying` (enum)

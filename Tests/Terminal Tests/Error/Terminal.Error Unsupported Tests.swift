@@ -1,5 +1,6 @@
 #if Error
     import Terminal
+    import Terminal_Error
     import Testing
 
     enum `Terminal.Error Unsupported Tests` {}

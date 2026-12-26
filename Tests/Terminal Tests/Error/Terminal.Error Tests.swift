@@ -1,6 +1,7 @@
 #if Error
     import Error
     import Terminal
+    import Terminal_Error
     import Testing
 
     enum `Terminal.Error Tests` {}

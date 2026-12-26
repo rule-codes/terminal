@@ -1,7 +1,3 @@
-#if Error
-    @_exported public import Error
-#endif
-
 #if Input
     @_exported public import ASCII
     @_exported public import Byte
