@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/terminal", branch: "main")`
 - `.product(name: "Terminal", package: "terminal")`
-- `.product(name: "Terminal Error", package: "terminal")`
+- `.product(name: "Terminal Error", package: "terminal")`, which needs `traits: ["Error"]` on the `.package` line
 
 ## Products
 
@@ -46,6 +46,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Terminal.Input.Mouse.Kind` (enum)
 - `Terminal.Input.Parser` (enum)
 - `Terminal.Input.Parser.Error` (enum)
+- `Terminal.Lines` (class)
 - `Terminal.Mode` (enum)
 - `Terminal.Mode.Access` (struct)
 - `Terminal.Mode.Keyboard` (enum)
