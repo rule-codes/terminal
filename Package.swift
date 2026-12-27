@@ -29,9 +29,9 @@ let package = Package(
         .target(
             name: "Terminal",
             dependencies: [
-                .product(name: "ASCII", package: "ascii"),
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Input"])),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
+                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Input"])),
             ],
             path: "Sources/Terminal"
         ),
