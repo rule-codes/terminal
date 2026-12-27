@@ -24,7 +24,7 @@ extension Terminal.Lines {
 
     public func say(_ line: String) {
         if !written([Byte](utf8: line + "\n")) {
-            dropped.add(1, ordering: .relaxed)
+            dropped.wrappingAdd(1, ordering: .relaxed)
         }
     }
 }

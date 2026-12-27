@@ -46,19 +46,16 @@
                 }
 
             case .del:
-                consumeUnchecked(&input)
+                skip(&input)
                 return .key(Terminal.Input.Key(code: .backspace))
 
             case .nul...ASCII.Code.us:
-                return parseControlCharacter(&input)
-
-            case .space...ASCII.Code.tilde:
-                let b = consumeUnchecked(&input)
-                return .key(Terminal.Input.Key(code: .character(Unicode.Scalar(b.bitPattern))))
+                skip(&input)
+                return parseControlCharacter(code)
 
             default:
-
-                throw .unrecognizedSequence
+                skip(&input)
+                return .key(Terminal.Input.Key(code: .character(Unicode.Scalar(code.underlying))))
             }
         }
     }
@@ -69,7 +66,7 @@
             _ input: inout ArraySlice<Byte>
         ) throws(Self.Error) -> Terminal.Input.Event {
 
-            consumeUnchecked(&input)
+            skip(&input)
 
             guard let next = input.first else {
                 throw .incompleteSequence
@@ -84,15 +81,15 @@
 
             switch code {
             case .leftBracket:
-                consumeUnchecked(&input)
+                skip(&input)
                 return try parseCSI(&input)
 
             case .O:
-                consumeUnchecked(&input)
+                skip(&input)
                 return try parseSS3(&input)
 
             case .space...ASCII.Code.tilde:
-                consumeUnchecked(&input)
+                skip(&input)
                 return .key(
                     Terminal.Input.Key(
                         code: .character(Unicode.Scalar(next.bitPattern)),
@@ -119,14 +116,8 @@
         }
 
         @inline(always)
-        @discardableResult
-        static func consumeUnchecked(
-            _ input: inout ArraySlice<Byte>
-        ) -> Byte {
-            guard let byte = input.next() else {
-                preconditionFailure()
-            }
-            return byte
+        static func skip(_ input: inout ArraySlice<Byte>) {
+            _ = input.popFirst()
         }
     }
 #endif
@@ -144,7 +135,7 @@
             var isSGRMouse = false
             if let prefix = input.first, prefix == ASCII.Code.lessThanSign.byte {
                 isSGRMouse = true
-                consumeUnchecked(&input)
+                skip(&input)
             }
 
             var p0: UInt32 = 0
@@ -271,23 +262,23 @@
                 if byte.bitPattern >= ASCII.Code.`0`.underlying && byte.bitPattern <= ASCII.Code.`9`.underlying {
                     current = current &* 10 &+ UInt32(byte.bitPattern &- 0x30)
                     needsPush = true
-                    consumeUnchecked(&input)
+                    skip(&input)
                 } else if byte == ASCII.Code.semicolon.byte {
                     pushParam(current, p0: &p0, p1: &p1, p2: &p2, count: &count)
                     current = 0
                     needsPush = true
-                    consumeUnchecked(&input)
+                    skip(&input)
                 } else if byte == ASCII.Code.colon.byte {
 
                     pushParam(current, p0: &p0, p1: &p1, p2: &p2, count: &count)
                     current = 0
                     needsPush = false
-                    consumeUnchecked(&input)
+                    skip(&input)
 
                     while let b = input.first {
                         guard b.bitPattern >= ASCII.Code.`0`.underlying && b.bitPattern <= ASCII.Code.`9`.underlying else { break }
                         current = current &* 10 &+ UInt32(b.bitPattern &- 0x30)
-                        consumeUnchecked(&input)
+                        skip(&input)
                     }
                     eventType = current
                     current = 0
@@ -315,7 +306,7 @@
             case 2: p2 = value
             default: break
             }
-            count += 1
+            if count < 3 { count += 1 }
         }
     }
 
@@ -323,7 +314,7 @@
 
         @inline(always)
         static func modifiersFromCSI(_ param: UInt32) -> Terminal.Input.Key.Modifiers {
-            guard param > 1 else { return [] }
+            guard param > 0 else { return [] }
             return Terminal.Input.Key.Modifiers(rawValue: UInt8(truncatingIfNeeded: param &- 1))
         }
     }
@@ -382,18 +373,17 @@
                 ASCII.Code.tilde.underlying,
             ]
 
-            var index = input.startIndex
-            while input.endIndex - index >= end.count {
-                let window = input[index..<(index + end.count)]
-                if window.lazy.map({ $0.bitPattern }).elementsEqual(end) {
+            var rest = input
+            while rest.count >= end.count {
+                if rest.lazy.map({ $0.bitPattern }).starts(with: end) {
                     let text = Swift::String(
-                        decoding: input[input.startIndex..<index].lazy.map({ $0.bitPattern }),
+                        decoding: input.dropLast(rest.count).lazy.map({ $0.bitPattern }),
                         as: UTF8.self
                     )
-                    input = input[(index + end.count)...]
+                    input = rest.dropFirst(end.count)
                     return .paste(text)
                 }
-                index += 1
+                skip(&rest)
             }
 
             throw .incompleteSequence
@@ -436,11 +426,8 @@
     extension Terminal.Input.Parser {
 
         static func parseControlCharacter(
-            _ input: inout ArraySlice<Byte>
+            _ code: ASCII.Code
         ) -> Terminal.Input.Event {
-            let byte = consumeUnchecked(&input)
-
-            let code = ASCII.Code(unchecked: byte)
             switch code {
             case .cr:
                 return .key(Terminal.Input.Key(code: .enter))
@@ -465,7 +452,7 @@
 
                     return .key(
                         Terminal.Input.Key(
-                            code: .character(Unicode.Scalar(byte.bitPattern &+ 0x40)),
+                            code: .character(Unicode.Scalar(code.underlying &+ 0x40)),
                             modifiers: .control
                         )
                     )
@@ -473,7 +460,7 @@
 
                 return .key(
                     Terminal.Input.Key(
-                        code: .character(Unicode.Scalar(byte.bitPattern &+ 0x60)),
+                        code: .character(Unicode.Scalar(code.underlying &+ 0x60)),
                         modifiers: .control
                     )
                 )
@@ -565,7 +552,7 @@
             if buttonBits & 8 != 0 { modifiers.insert(.alt) }
             if buttonBits & 16 != 0 { modifiers.insert(.control) }
 
-            let buttonValue = buttonBits & ~UInt32(4 | 8 | 16 | 32)
+            let buttonValue = buttonBits & ~0x3C
 
             let kind: Terminal.Input.Mouse.Kind
             switch buttonValue {
@@ -625,22 +612,22 @@
         static func parseUTF8(
             _ input: inout ArraySlice<Byte>
         ) throws(Self.Error) -> Terminal.Input.Event {
-            let first = consumeUnchecked(&input)
+            let first = try consume(&input)
 
-            let length: Int
+            var missing: UInt8
             let initial: UInt32
 
             switch first.bitPattern {
             case 0xC0...0xDF:
-                length = 2
+                missing = 1
                 initial = UInt32(first.bitPattern & 0x1F)
 
             case 0xE0...0xEF:
-                length = 3
+                missing = 2
                 initial = UInt32(first.bitPattern & 0x0F)
 
             case 0xF0...0xF7:
-                length = 4
+                missing = 3
                 initial = UInt32(first.bitPattern & 0x07)
 
             default:
@@ -648,15 +635,16 @@
             }
 
             var codepoint = initial
-            for _ in 1..<length {
+            while missing > 0 {
                 guard let byte = input.first else {
                     throw .incompleteSequence
                 }
                 guard byte.bitPattern & 0xC0 == 0x80 else {
                     throw .invalidUTF8
                 }
-                consumeUnchecked(&input)
+                skip(&input)
                 codepoint = (codepoint << 6) | UInt32(byte.bitPattern & 0x3F)
+                missing -= 1
             }
 
             guard let scalar = Unicode.Scalar(codepoint) else {

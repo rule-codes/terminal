@@ -224,6 +224,8 @@
                 ([UInt8]([0x00]), Event.key(Key(code: .character(" "), modifiers: .control))),
                 ([UInt8]([0x1C]), Event.key(Key(code: .character("\\"), modifiers: .control))),
                 ([UInt8]([0x7E]), Event.key(Key(code: .character("~")))),
+                ([UInt8]([0x7F]), Event.key(Key(code: .backspace))),
+                ([UInt8]([0x1B, 0x61]), Event.key(Key(code: .character("a"), modifiers: .alt))),
                 ([UInt8]([0xC2, 0x80]), Event.key(Key(code: .character("\u{0080}")))),
                 ([UInt8]([0xF4, 0x8F, 0xBF, 0xBF]), Event.key(Key(code: .character("\u{10FFFF}")))),
                 ([UInt8]([0x1B, 0x5B, 0x31, 0x3B, 0x35, 0x41]), Event.key(Key(code: .up, modifiers: .control))),
