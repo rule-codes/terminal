@@ -4,13 +4,17 @@ Use this package when you need the vocabulary of a terminal without its I/O: dec
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/terminal", branch: "main")`
 - `.product(name: "Terminal", package: "terminal")`
 - `.product(name: "Terminal Error", package: "terminal")`, which needs `traits: ["Error"]` on the `.package` line
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
