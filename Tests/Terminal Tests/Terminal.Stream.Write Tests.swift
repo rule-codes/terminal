@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Terminal
 import Testing
 
@@ -36,7 +37,7 @@ extension `Terminal.Stream.Write Tests`.`Write accessors preserve stream identit
         #expect(write.stream == .stdin)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `Write is Sendable across isolation boundaries`() async {
         let write = Terminal.Stream.stdout.write
         await Task.detached {
