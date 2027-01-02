@@ -8,7 +8,7 @@
     typealias Parser = Terminal.Input.Parser
 
     func parse(_ bytes: [UInt8]) throws(Parser.Error) -> Event {
-        var buffer = bytes.map(Byte.init(bitPattern:))[...]
+        var buffer = [Byte](bitPatterns: bytes)[...]
         return try Parser.parse(&buffer)
     }
 
@@ -118,7 +118,7 @@
 
             @Test
             func `Bare ESC restores buffer position`() {
-                var buffer = ArraySlice([UInt8]([0x1B]).map(Byte.init(bitPattern:)))
+                var buffer = ArraySlice([Byte](bitPatterns: [0x1B]))
                 let saved = buffer
                 #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
@@ -183,7 +183,7 @@
 
             @Test
             func `Incomplete UTF-8 restores buffer position`() {
-                var buffer = ArraySlice([UInt8]([0xC3]).map(Byte.init(bitPattern:)))
+                var buffer = ArraySlice([Byte](bitPatterns: [0xC3]))
                 let saved = buffer
                 #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
@@ -200,7 +200,7 @@
             @Test
             func `Parse multiple events from one buffer`() throws {
 
-                var buffer = ArraySlice([UInt8]([0x61, 0x62]).map(Byte.init(bitPattern:)))
+                var buffer = ArraySlice([Byte](bitPatterns: [0x61, 0x62]))
                 let first = try Parser.parse(&buffer)
                 let second = try Parser.parse(&buffer)
                 #expect(first == .key(Key(code: .character("a"))))
@@ -209,7 +209,7 @@
 
             @Test
             func `Buffer is empty after consuming all bytes`() throws {
-                var buffer = ArraySlice([UInt8]([0x61]).map(Byte.init(bitPattern:)))
+                var buffer = ArraySlice([Byte](bitPatterns: [0x61]))
                 _ = try Parser.parse(&buffer)
                 let empty = buffer.isEmpty
                 #expect(empty)

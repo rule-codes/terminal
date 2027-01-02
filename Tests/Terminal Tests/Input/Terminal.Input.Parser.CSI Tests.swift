@@ -232,8 +232,7 @@
             @Test
             func `Paste without end marker is incomplete and restores position`() {
                 var buffer = ArraySlice(
-                    ([0x1B, 0x5B, 0x32, 0x30, 0x30, 0x7E, 0x68, 0x69, 0x1B, 0x5B, 0x32, 0x30])
-                        .map(Byte.init(bitPattern:))
+                    [Byte](bitPatterns: [0x1B, 0x5B, 0x32, 0x30, 0x30, 0x7E, 0x68, 0x69, 0x1B, 0x5B, 0x32, 0x30])
                 )
                 let saved = buffer
                 #expect(throws: Parser.Error.incompleteSequence) {
@@ -257,7 +256,7 @@
 
             @Test
             func `Incomplete CSI restores position: ESC [`() {
-                var buffer = ArraySlice([UInt8]([0x1B, 0x5B]).map(Byte.init(bitPattern:)))
+                var buffer = ArraySlice([Byte](bitPatterns: [0x1B, 0x5B]))
                 let saved = buffer
                 #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)
@@ -267,7 +266,7 @@
 
             @Test
             func `Incomplete arrow restores position: ESC [ 1 ;`() {
-                var buffer = ArraySlice([UInt8]([0x1B, 0x5B, 0x31, 0x3B]).map(Byte.init(bitPattern:)))
+                var buffer = ArraySlice([Byte](bitPatterns: [0x1B, 0x5B, 0x31, 0x3B]))
                 let saved = buffer
                 #expect(throws: Parser.Error.incompleteSequence) {
                     try Parser.parse(&buffer)

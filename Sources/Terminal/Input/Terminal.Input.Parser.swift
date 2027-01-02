@@ -376,10 +376,7 @@
             var rest = input
             while rest.count >= end.count {
                 if rest.lazy.map({ $0.bitPattern }).starts(with: end) {
-                    let text = Swift::String(
-                        decoding: input.dropLast(rest.count).lazy.map({ $0.bitPattern }),
-                        as: UTF8.self
-                    )
+                    let text = Swift::String(decoding: input.dropLast(rest.count), as: UTF8.self)
                     input = rest.dropFirst(end.count)
                     return .paste(text)
                 }
